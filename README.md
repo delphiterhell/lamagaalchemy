@@ -18,7 +18,7 @@ GitHub:
 tramite un pannello di amministrazione visuale all'indirizzo:
 
 ```
-https://<il-tuo-sito>.netlify.app/admin
+https://la-maga-alchemy.netlify.app/admin
 ```
 
 Il pannello è basato su **Decap CMS**, con autenticazione gestita da
@@ -70,7 +70,7 @@ Il sito è già stato registrato su DecapBridge, collegato al repository
 
 ### 4. Primo test
 
-1. Vai su `https://lamaga-alchemy.netlify.app/admin`.
+1. Vai su `https://la-maga-alchemy.netlify.app/admin`.
 2. Accedi con le credenziali create da Magalì (o le tue, per testare).
 3. Apri **"Collezioni"** o **"Mercatini & Eventi"**, modifica una voce e
    clicca su **"Publish"**.

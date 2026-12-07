@@ -25,7 +25,7 @@ backend:
 logo_url: https://decapbridge.com/decapcms-with-bridge.svg
 
 # Add site links in Decap CMS (optional)
-site_url: https://lamaga-alchemy.netlify.app
+site_url: https://la-maga-alchemy.netlify.app
 
 # Interfaccia del pannello in italiano
 locale: "it"
