@@ -22,7 +22,7 @@
     {
       "nome": "Collana in macramè con pietra naturale",
       "categoria": "pezzi-unici",
-      "descrizione": "Collana artigianale realizzata a mano in macramè, con pietra naturale centrale dalle tonalità verde acqua e piccoli dettagli decorativi. Pezzo unico.",
+      "descrizione": "Collana realizzata a mano in macramè, con pietra naturale centrale dalle tonalità verde acqua e piccoli dettagli decorativi. Pezzo unico.",
       "foto": [
         "/images/uploads/photo-album-1-00000006-2-.webp"
       ],
@@ -31,7 +31,7 @@
     {
       "nome": "Choker in macramè con pietra nera",
       "categoria": "chokers",
-      "descrizione": "Choker artigianale realizzato a mano in macramè, con pietra naturale scura centrale e piccoli dettagli decorativi.",
+      "descrizione": "Choker realizzato a mano in macramè, con pietra naturale scura centrale e piccoli dettagli decorativi.",
       "foto": [
         "/images/uploads/photo-album-1-00000021.jpg"
       ],
@@ -43,7 +43,7 @@
         "/images/uploads/photo-album-1-00000032.jpg"
       ],
       "nome": "Choker in macramè con perline",
-      "descrizione": "Choker artigianale realizzato a mano in macramè, impreziosito da piccole perline decorative lungo l’intreccio. Leggero e minimale, pensato per essere indossato aderente al collo. ",
+      "descrizione": "Choker realizzato a mano in macramè, impreziosito da piccole perline decorative lungo l’intreccio. Leggero e minimale, pensato per essere indossato aderente al collo. ",
       "categoria": "chokers"
     },
     {
@@ -54,7 +54,7 @@
       ],
       "nome": "Choker in macramè con ametista",
       "categoria": "pezzi-unici",
-      "descrizione": "Choker artigianale realizzato a mano in macramè, con ametista centrale e piccoli dettagli decorativi. L’intreccio combina tonalità naturali e viola, seguendo delicatamente la linea del collo."
+      "descrizione": "Choker realizzato a mano in macramè, con ametista centrale e piccoli dettagli decorativi. L’intreccio combina tonalità naturali e viola, seguendo delicatamente la linea del collo."
     },
     {
       "in_evidenza": false,
@@ -90,14 +90,14 @@
         "/images/uploads/photo-album-1-00000045.jpg"
       ],
       "nome": "Choker in macramè con pietra naturale",
-      "descrizione": "Choker artigianale realizzato a mano in macramè, con pietra centrale e piccoli dettagli metallici. L’intreccio sottile avvolge il collo con una linea delicata e decorativa.",
+      "descrizione": "Choker realizzato a mano in macramè, con pietra centrale e piccoli dettagli metallici. L’intreccio sottile avvolge il collo con una linea delicata e decorativa.",
       "categoria": "chokers"
     },
     {
       "in_evidenza": false,
       "nome": "Choker in macramè con pietra naturale",
       "categoria": "chokers",
-      "descrizione": "Choker artigianale realizzato a mano in macramè nero, con pietra naturale dai riflessi chiari e ciondolo a cuore in metallo. L’intreccio è impreziosito da piccole perline decorative.",
+      "descrizione": "Choker realizzato a mano in macramè nero, con pietra naturale dai riflessi chiari e ciondolo a cuore in metallo. L’intreccio è impreziosito da piccole perline decorative.",
       "foto": [
         "/images/uploads/photo-album-1-00000049.jpg",
         "/images/uploads/photo-album-1-00000048.jpg"
@@ -111,7 +111,7 @@
       ],
       "nome": "Collana in macramè con pietra verde",
       "categoria": "chokers",
-      "descrizione": "Collana artigianale realizzata a mano in macramè nero, con pietra naturale verde centrale e piccoli dettagli metallici. L’intreccio è semplice e regolare, pensato per valorizzare la pietra. Pezzo unico."
+      "descrizione": "Collana realizzata a mano in macramè nero, con pietra naturale verde centrale e piccoli dettagli metallici. L’intreccio è semplice e regolare, pensato per valorizzare la pietra. Pezzo unico."
     },
     {
       "in_evidenza": false,
@@ -149,7 +149,7 @@
       ],
       "categoria": "pezzi-unici",
       "nome": "Collana in macramè con pietra verde",
-      "descrizione": "Collana artigianale realizzata a mano in macramè, con pietra naturale verde centrale e piccoli dettagli decorativi. Il pendente compatto valorizza la pietra e rende la collana semplice da indossare ogni giorno."
+      "descrizione": "Collana realizzata a mano in macramè, con pietra naturale verde centrale e piccoli dettagli decorativi. Il pendente compatto valorizza la pietra e rende la collana semplice da indossare ogni giorno."
     },
     {
       "in_evidenza": false,
@@ -167,7 +167,7 @@
       ],
       "categoria": "pezzi-unici",
       "nome": "Collana in macramè con pietra naturale",
-      "descrizione": "Collana artigianale realizzata a mano in macramè nero, con pietra naturale centrale dai riflessi chiari e dettagli dorati. La lavorazione più strutturata crea un pendente importante ma armonioso."
+      "descrizione": "Collana realizzata a mano in macramè nero, con pietra naturale centrale dai riflessi chiari e dettagli dorati. La lavorazione più strutturata crea un pendente importante ma armonioso."
     }
   ]
 }
