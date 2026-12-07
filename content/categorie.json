@@ -1,0 +1,8 @@
+{
+  "categorie": [
+    { "nome": "Mandala", "codice": "mandala" },
+    { "nome": "Pezzi Unici", "codice": "pezzi-unici" },
+    { "nome": "I Chokers", "codice": "chokers" },
+    { "nome": "I Piccolini", "codice": "piccolini" }
+  ]
+}

@@ -8,8 +8,9 @@ Sito statico (HTML/CSS/JS scritti a mano, nessun generatore) per il brand
 Magalì può aggiornare da sola, senza scrivere codice e senza un account
 GitHub:
 
-- **Collezioni** (I Piccolini, I Chokers, Pezzi Unici): nome, descrizione,
-  categoria, foto, "in evidenza"
+- **Collezioni**: nome, descrizione, categoria, foto, "in evidenza"
+- **Categorie collezioni**: aggiungere, rinominare, riordinare ed eliminare
+  le schede della sezione Collezioni (Mandala, Pezzi Unici, I Chokers, …)
 - **Workshop**: testo introduttivo della sezione, e per ogni corso: nome,
   descrizione, durata, numero posti, livello, icona
 - **Mercatini & Eventi**: nome evento, data, luogo, note
@@ -24,8 +25,9 @@ Il pannello è basato su **Decap CMS**, con autenticazione gestita da
 **DecapBridge** (gratuito, sostituisce Netlify Identity che è stato
 deprecato).
 
-I contenuti vengono salvati in tre file nel repository:
+I contenuti vengono salvati in quattro file nel repository:
 
+- `content/categorie.json`
 - `content/collezioni.json`
 - `content/workshop.json`
 - `content/eventi.json`
@@ -79,6 +81,24 @@ Il sito è già stato registrato su DecapBridge, collegato al repository
 
 ## Struttura dei contenuti
 
+### `content/categorie.json`
+
+```json
+{
+  "categorie": [
+    { "nome": "Mandala", "codice": "mandala" },
+    { "nome": "I Piccolini", "codice": "piccolini" }
+  ]
+}
+```
+
+- Ogni categoria diventa una scheda della sezione Collezioni, nello stesso
+  ordine dell'elenco; la prima è aperta all'arrivo sulla pagina.
+- `codice` è il valore salvato nel campo `categoria` dei pezzi: non va
+  cambiato dopo la creazione. `nome` si può cambiare liberamente.
+- I pezzi con una categoria che non esiste più finiscono nella scheda
+  "Altre creazioni", che compare solo in quel caso.
+
 ### `content/collezioni.json`
 
 ```json
@@ -86,7 +106,7 @@ Il sito è già stato registrato su DecapBridge, collegato al repository
   "pezzi": [
     {
       "nome": "Nome del pezzo",
-      "categoria": "piccolini",   // piccolini | chokers | pezzi-unici
+      "categoria": "piccolini",   // un codice di content/categorie.json
       "descrizione": "Testo descrittivo",
       "foto": "/images/uploads/foto.jpg",
       "in_evidenza": false

@@ -328,41 +328,17 @@ L’alchimia, per me, è l’incontro tra materia, mani e immaginazione.
       </p> -->
     </div>
 
-    <!-- Tabs -->
-    <div class="collezioni-tabs reveal">
-      <button class="tab-btn active" data-tab="mandala">Mandala</button>
-      <button class="tab-btn" data-tab="pezzi-unici">Pezzi Unici</button>
-      <button class="tab-btn" data-tab="chokers">I Chokers</button>
-      <button class="tab-btn" data-tab="piccolini">I Piccolini</button>
+    <!-- Tabs e gruppi: generati da script.js leggendo
+         content/categorie.json (gestito da Magalì nel CMS) -->
+    <div class="collezioni-tabs reveal" data-collezioni-tabs></div>
+
+    <div data-collezioni-groups>
+      <div class="collezione-group active">
+        <div class="products-grid">
+          <p class="eventi-loading">Caricamento collezione…</p>
+        </div>
+      </div>
     </div>
-
-    <!-- Gruppo: Mandala -->
-    <div class="collezione-group active" data-group="mandala">
-      <div class="products-grid" data-products-grid="mandala">
-        <p class="eventi-loading">Caricamento collezione…</p>
-      </div>
-    </div><!-- /mandala -->
-
-    <!-- Gruppo: Pezzi Unici -->
-    <div class="collezione-group" data-group="pezzi-unici">
-      <div class="products-grid" data-products-grid="pezzi-unici">
-        <p class="eventi-loading">Caricamento collezione…</p>
-      </div>
-    </div><!-- /pezzi-unici -->
-
-    <!-- Gruppo: I Chokers -->
-    <div class="collezione-group" data-group="chokers">
-      <div class="products-grid" data-products-grid="chokers">
-        <p class="eventi-loading">Caricamento collezione…</p>
-      </div>
-    </div><!-- /chokers -->
-
-    <!-- Gruppo: I Piccolini -->
-    <div class="collezione-group" data-group="piccolini">
-      <div class="products-grid" data-products-grid="piccolini">
-        <p class="eventi-loading">Caricamento collezione…</p>
-      </div>
-    </div><!-- /piccolini -->
 
   </div>
 </section>

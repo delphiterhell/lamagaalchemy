@@ -53,12 +53,14 @@ collections:
                 widget: "string"
               - label: "Categoria"
                 name: "categoria"
-                widget: "select"
-                options:
-                  - { label: "I Piccolini", value: "piccolini" }
-                  - { label: "I Chokers", value: "chokers" }
-                  - { label: "Pezzi Unici", value: "pezzi-unici" }
-                  - { label: "Mandala", value: "mandala" }
+                widget: "relation"
+                collection: "categorie"
+                file: "categorie"
+                search_fields: ["categorie.*.nome"]
+                display_fields: ["categorie.*.nome"]
+                value_field: "categorie.*.codice"
+                options_length: 50
+                hint: "Le categorie si aggiungono e si riordinano dalla voce «Categorie collezioni»."
               - label: "Descrizione"
                 name: "descrizione"
                 widget: "text"
@@ -77,6 +79,30 @@ collections:
                 required: false
                 default: false
                 hint: "Per ora è solo un'etichetta interna, non cambia ancora l'aspetto della card."
+
+  - name: "categorie"
+    label: "Categorie collezioni"
+    files:
+      - name: "categorie"
+        label: "Categorie delle collezioni"
+        file: "content/categorie.json"
+        fields:
+          - label: "Categorie"
+            name: "categorie"
+            widget: "list"
+            label_singular: "Categoria"
+            summary: "{{nome}}"
+            hint: "Ogni categoria diventa una scheda nella sezione Collezioni del sito, nello stesso ordine di questo elenco (trascinale per riordinarle). La prima è quella aperta all'arrivo sulla pagina. Prima di eliminare una categoria, sposta i suoi pezzi in un'altra: se restano senza categoria finiscono nella scheda «Altre creazioni»."
+            fields:
+              - label: "Nome"
+                name: "nome"
+                widget: "string"
+                hint: "Come appare sul sito, es: Gli Orecchini"
+              - label: "Codice"
+                name: "codice"
+                widget: "string"
+                pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "Solo lettere minuscole senza accenti, numeri e trattini al posto degli spazi (es: orecchini, pezzi-unici)"]
+                hint: "Identificativo interno: minuscolo, senza spazi né accenti (es: orecchini). Una volta creato non cambiarlo, altrimenti i pezzi di questa categoria non la trovano più. Il nome invece puoi cambiarlo quando vuoi."
 
   - name: "workshop"
     label: "Workshop"

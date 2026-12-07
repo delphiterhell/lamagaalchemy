@@ -100,25 +100,19 @@ function observeReveal(root) {
 /* --- Attiva le animazioni reveal sugli elementi statici --- */
 observeReveal();
 
-/* --- Tabs collezioni --- */
-(function () {
-  const tabs = document.querySelectorAll('.tab-btn');
-  const groups = document.querySelectorAll('.collezione-group');
-  if (!tabs.length) return;
+/* --- Tabs collezioni ---
+   Event delegation: le schede vengono generate dinamicamente
+   dalle categorie del CMS (vedi sezione Collezioni più sotto). */
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('.tab-btn');
+  if (!btn) return;
+  const target = btn.dataset.tab;
 
-  tabs.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.tab;
-
-      tabs.forEach(t => t.classList.remove('active'));
-      groups.forEach(g => g.classList.remove('active'));
-
-      btn.classList.add('active');
-      const group = document.querySelector(`.collezione-group[data-group="${target}"]`);
-      if (group) group.classList.add('active');
-    });
+  document.querySelectorAll('.tab-btn').forEach(t => t.classList.toggle('active', t === btn));
+  document.querySelectorAll('.collezione-group').forEach(g => {
+    g.classList.toggle('active', g.dataset.group === target);
   });
-})();
+});
 
 /* --- Lightbox prodotto: apre immagine + descrizione al click ---
    Usa event delegation così funziona anche con le card
@@ -307,12 +301,20 @@ observeReveal();
    dal telefono senza doverle ridimensionare a mano.
    ================================================================ */
 (function () {
-  const CATEGORIE = {
-    'piccolini':   'I Piccolini',
-    'chokers':     'I Chokers',
-    'pezzi-unici': 'Pezzi Unici',
-    'mandala':     'Mandala'
-  };
+  const tabsEl = document.querySelector('[data-collezioni-tabs]');
+  const groupsEl = document.querySelector('[data-collezioni-groups]');
+  if (!tabsEl || !groupsEl) return;
+
+  // Pezzi la cui categoria non esiste più (es. eliminata dal CMS)
+  // finiscono qui invece di sparire dal sito.
+  const ALTRO = { codice: '__altre', nome: 'Altre creazioni' };
+
+  function fetchJson(url) {
+    return fetch(url).then(r => {
+      if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+      return r.json();
+    });
+  }
 
   function renderProductCard(pezzo, index, tagLabel) {
     const delay = index > 0 ? ` reveal-delay-${Math.min(index, 3)}` : '';
@@ -342,35 +344,42 @@ observeReveal();
       </article>`;
   }
 
-  fetch('/content/collezioni.json')
-    .then(r => {
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      return r.json();
-    })
-    .then(data => {
+  Promise.all([fetchJson('/content/categorie.json'), fetchJson('/content/collezioni.json')])
+    .then(([catData, data]) => {
       const pezzi = Array.isArray(data.pezzi) ? data.pezzi : [];
 
-      Object.keys(CATEGORIE).forEach(categoria => {
-        const grid = document.querySelector(`.products-grid[data-products-grid="${categoria}"]`);
-        if (!grid) return;
+      // Categorie valide e senza doppioni, nell'ordine scelto nel CMS
+      const visti = new Set();
+      const categorie = (Array.isArray(catData.categorie) ? catData.categorie : [])
+        .map(c => ({ codice: String(c.codice || '').trim(), nome: String(c.nome || '').trim() }))
+        .filter(c => c.codice && !visti.has(c.codice) && visti.add(c.codice))
+        .map(c => ({ ...c, nome: c.nome || c.codice }));
 
-        const items = pezzi.filter(p => p.categoria === categoria);
+      const orfani = pezzi.filter(p => !visti.has(p.categoria));
+      if (orfani.length) categorie.push(ALTRO);
 
-        if (!items.length) {
-          grid.innerHTML = '<p class="eventi-empty">Presto nuovi pezzi in questa collezione!</p>';
-          return;
-        }
+      tabsEl.innerHTML = categorie
+        .map((c, i) => `<button class="tab-btn${i === 0 ? ' active' : ''}" data-tab="${escHtml(c.codice)}">${escHtml(c.nome)}</button>`)
+        .join('');
 
-        grid.innerHTML = items
-          .map((pezzo, i) => renderProductCard(pezzo, i, CATEGORIE[categoria]))
-          .join('');
+      groupsEl.innerHTML = categorie
+        .map((c, i) => {
+          const items = c === ALTRO ? orfani : pezzi.filter(p => p.categoria === c.codice);
+          const grid = items.length
+            ? items.map((pezzo, j) => renderProductCard(pezzo, j, c.nome)).join('')
+            : '<p class="eventi-empty">Presto nuovi pezzi in questa collezione!</p>';
+          return `
+            <div class="collezione-group${i === 0 ? ' active' : ''}" data-group="${escHtml(c.codice)}">
+              <div class="products-grid">${grid}</div>
+            </div>`;
+        })
+        .join('');
 
-        observeReveal(grid);
-      });
+      observeReveal(groupsEl);
     })
     .catch(err => {
       console.error('[Collezioni] errore:', err.message);
-      document.querySelectorAll('.products-grid[data-products-grid]').forEach(grid => {
+      groupsEl.querySelectorAll('.products-grid').forEach(grid => {
         grid.innerHTML = '<p class="eventi-empty">Impossibile caricare la collezione al momento.</p>';
       });
     });
