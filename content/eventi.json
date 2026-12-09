@@ -1,15 +1,9 @@
 {
   "eventi": [
     {
-      "nome": "Cire Market",
-      "data": "2026-09-26",
-      "luogo": "Casa di Quartiere Scipione dal Ferro.  Via Sante Vincenzi, 50 Bologna",
-      "note": ""
-    },
-    {
-      "nome": "Fiori Randagi",
-      "data": "2026-10-03",
-      "luogo": "Fondo Comini. via Aristotele Fioravanti, 68  Bologna",
+      "nome": "Rail Market",
+      "data": "2026-12-13",
+      "luogo": "Dumbo - via Camillo Casarini, 19",
       "note": ""
     }
   ]
