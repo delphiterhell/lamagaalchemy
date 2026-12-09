@@ -1,4 +1,14 @@
 {
   "intro": "Scopri l'arte del macramè in un percorso pensato per tutti i livelli: dai primi nodi ai pezzi unici da indossare.",
-  "corsi": []
+  "corsi": [
+    {
+      "icona": "fire",
+      "nome": "Work shop di macramè Natalizio",
+      "descrizione": "Creiamo insieme due bracciali partendo dai nodi di base se non hai esperienza con il macramè oppure passa al secondo livello se hai già esperienza e impara i nodi successivi",
+      "data": "2026-12-15",
+      "posti": "massimo 6 persone",
+      "livello": "1 e 2",
+      "durata": "2/3 ore"
+    }
+  ]
 }
